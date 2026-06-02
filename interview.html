@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InboxIQ — Interview Questions</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/interview.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="interview-body">
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon"><i class="fa-solid fa-envelope-open-text"></i></span>
+      <span class="logo-text">InboxIQ</span>
+    </div>
+    <div class="interview-meta" id="interviewMeta"></div>
+    <button class="exit-btn" onclick="window.location.href='../index.html'">
+      <i class="fa-solid fa-arrow-left"></i> Exit
+    </button>
+  </div>
+</header>
+
+<div class="interview-wrap">
+  <!-- Progress Bar -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">Question 1 of 10</div>
+
+  <!-- Timer -->
+  <div class="timer-bar">
+    <i class="fa-regular fa-clock"></i>
+    <span id="timerDisplay">30:00</span>
+    <span class="timer-hint">Time remaining</span>
+  </div>
+
+  <!-- Question Card -->
+  <div class="q-card" id="questionCard">
+    <div class="q-number" id="qNumber">01</div>
+    <div class="q-category" id="qCategory">Technical</div>
+    <h2 class="q-text" id="qText"></h2>
+
+    <!-- Options -->
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <!-- Open-ended answer box (shown for open questions) -->
+    <textarea class="open-answer" id="openAnswer" placeholder="Type your answer here…" style="display:none"></textarea>
+  </div>
+
+  <!-- Navigation -->
+  <div class="q-nav">
+    <button class="q-btn secondary" id="prevBtn" onclick="prevQuestion()">
+      <i class="fa-solid fa-arrow-left"></i> Previous
+    </button>
+    <button class="q-btn primary" id="nextBtn" onclick="nextQuestion()">
+      Next <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+</div>
+
+<!-- Session End Modal -->
+<div class="modal-overlay" id="endModal" style="display:none">
+  <div class="modal-box end-modal">
+    <div class="end-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <h2>Session Complete!</h2>
+    <p>You have successfully completed your interview session.</p>
+    <div class="score-display" id="scoreDisplay"></div>
+    <div class="end-details" id="endDetails"></div>
+    <button class="modal-btn" onclick="window.location.href='../index.html'">
+      <i class="fa-solid fa-house"></i> Return to Dashboard
+    </button>
+  </div>
+</div>
+
+<script src="../js/questions.js"></script>
+<script src="../js/interview.js"></script>
+</body>
+</html>

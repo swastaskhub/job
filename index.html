@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InboxIQ — Interview Email Agent</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon"><i class="fa-solid fa-envelope-open-text"></i></span>
+      <span class="logo-text">InboxIQ</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-link active">Dashboard</a>
+      <a href="#" class="nav-link">Reports</a>
+      <a href="#" class="nav-link">Settings</a>
+    </nav>
+    <div class="header-right">
+      <span class="badge-count" id="totalCount">300</span>
+      <span class="badge-label">Emails</span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO BAND -->
+<section class="hero-band">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Job Interview Portal</p>
+    <h1 class="hero-title">Email Reply <em>Agent</em></h1>
+    <p class="hero-sub">Access your interview questions by verifying your secure inbox code.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num" id="statTotal">300</span><span class="stat-lbl">Total</span></div>
+    <div class="stat"><span class="stat-num">48</span><span class="stat-lbl">Pending</span></div>
+    <div class="stat"><span class="stat-num">252</span><span class="stat-lbl">Reviewed</span></div>
+  </div>
+</section>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="search-wrap">
+    <i class="fa-solid fa-magnifying-glass search-icon-btn"></i>
+    <input type="text" id="searchInput" class="search-input" placeholder="Search by email, name or country…" />
+    <button class="clear-btn" id="clearBtn" title="Clear"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="filter-group">
+    <select id="countryFilter" class="filter-select">
+      <option value="">All Countries</option>
+      <option value="Kenya">Kenya</option>
+      <option value="USA">USA</option>
+    </select>
+    <select id="statusFilter" class="filter-select">
+      <option value="">All Status</option>
+      <option value="pending">Pending</option>
+      <option value="reviewed">Reviewed</option>
+    </select>
+  </div>
+</div>
+
+<!-- EMAIL TABLE -->
+<main class="main-content">
+  <div class="table-wrap">
+    <table class="email-table" id="emailTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Sender</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Country</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="emailBody">
+        <!-- Populated by JS -->
+      </tbody>
+    </table>
+    <div class="no-results" id="noResults" style="display:none">
+      <i class="fa-solid fa-inbox"></i>
+      <p>No emails match your search.</p>
+    </div>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</main>
+
+<!-- ACCESS MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon"><i class="fa-solid fa-shield-halved"></i></div>
+    <h2 class="modal-title">Secure Access Required</h2>
+    <p class="modal-sub">Enter your <strong>10-digit interview code</strong> to access your questions.</p>
+    <div class="modal-email-display" id="modalEmailDisplay"></div>
+    <div class="code-inputs" id="codeInputs">
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <span class="code-dash">–</span>
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+      <input maxlength="1" class="code-cell" type="text" autocomplete="off" />
+    </div>
+    <div class="modal-error" id="modalError"></div>
+    <button class="modal-btn" id="verifyBtn">Verify Code <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<footer class="footer">
+  <span>© 2025 InboxIQ Interview Platform</span>
+  <span>Secure · Confidential · Professional</span>
+</footer>
+
+<script src="js/emails.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
